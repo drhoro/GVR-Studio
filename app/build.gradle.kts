@@ -53,6 +53,7 @@ dependencies {
     implementation("androidx.media3:media3-transformer:1.1.1")
     implementation("androidx.datastore:datastore-preferences:1.0.0")
     implementation("androidx.room:room-ktx:2.6.0")
+    implementation("com.google.android.material:material:1.11.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
 
