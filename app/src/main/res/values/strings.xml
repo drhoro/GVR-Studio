@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GVR Studio</string>
+    <string name="import_video">Import Video</string>
+    <string name="edit_video">Edit Video</string>
+    <string name="export">Export</string>
+    <string name="home_dashboard">GVR Studio</string>
+    <string name="video_restoration">Video Restoration &amp; Enhancement</string>
+</resources>

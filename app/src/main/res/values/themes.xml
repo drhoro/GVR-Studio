@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.GVRStudio" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/Accent</item>
+        <item name="colorPrimarySurface">@color/Accent</item>
+        <item name="colorSecondary">@color/DarkSecondary</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:navigationBarColor">?attr/colorPrimary</item>
+    </style>
+</resources>

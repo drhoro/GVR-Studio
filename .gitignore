@@ -1,0 +1,36 @@
+# Gradle
+.gradle/
+build/
+local.properties
+.gradle.toml
+.gradle/
+
+# IDE
+.idea/
+*.iml
+*.iwl
+.metadata/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystore
+*.jks
+*.keystore
+key.properties
+
+# Secrets
+.env
+.env.local
+*.secret
+secrets.properties
+
+# Release
+*.apk
+*.aab
+*.ap_
+
+# Testing
+/app/build/outputs/test/
+/app/build/reports/
