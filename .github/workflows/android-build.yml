@@ -9,6 +9,7 @@ on:
       - '.github/workflows/android-build.yml'
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 env:
   ANDROID_BUILD_TOOLS: 34.0.0

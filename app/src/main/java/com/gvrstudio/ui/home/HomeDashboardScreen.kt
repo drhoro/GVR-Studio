@@ -7,15 +7,16 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.*
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.gvrstudio.ui.theme.DarkPrimary
-import com.gvrstudio.ui.theme.DarkSecondary
+import com.gvrstudio.model.VideoFile
+import com.gvrstudio.ui.editor.EditorScreen
+import com.gvrstudio.ui.navigation.NavGraph
+import com.gvrstudio.ui.theme.*
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -75,6 +76,28 @@ fun HomeDashboardScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.primary
             )
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Navigate to editor with the selected video
+            Button(
+                onClick = {
+                    // Navigate to editor screen with the selected video URI
+                    val navController = androidx.navigation.Navigation.findNavController(
+                        context,
+                        androidx.appcompat.R.id.content
+                    )
+                    navController.navigate(
+                        "editor"
+                    ) {
+                        // Pass the selected video URI as argument
+                        defaultArg("videoUri", uri.toString())
+                    }
+                },
+                modifier = Modifier.padding(16.dp)
+            ) {
+                Text("Edit Video")
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
             Button(
                 onClick = {
