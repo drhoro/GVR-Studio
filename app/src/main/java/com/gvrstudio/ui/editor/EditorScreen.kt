@@ -816,7 +816,7 @@ fun PlayheadOverlay(
             .yOffset(-8.dp),
         content = {
             Icon(
-                imageVector = Icons.Default.Timeline,
+                imageVector = Icons.Default.PlayArrow,
                 contentDescription = "Playhead drag handle",
                 tint = isDraggingPlayhead ? Color(0xFFFF0000) : Color(0xFFFFFFFF),
                 modifier = Modifier.size(24.dp)
