@@ -236,12 +236,12 @@ fun TimeRuler(
     onScrollDelta: (Float) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val visibleRange = (timelineDuration / max(zoom, 0.1f)).coerceAtLeast(1L)
+    val visibleRange = (timelineDuration / max(zoom, 0.1f)).coerceAtLeast(1L.toFloat())
     val start = (scrollX / max(zoom, 0.1f)).toLong().coerceAtLeast(0L)
     val end = start + visibleRange
     val labels = generateSequence(start) { it + 1000L }
         .takeWhile { it <= end }
-        .map { it.durationFormat() }
+        .map { durationFormat(it) }
         .toList()
 
     Card(
@@ -276,6 +276,15 @@ fun TimeRuler(
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
         )
     }
+}
+
+/** Duration format extension for use across composables */
+private fun Long.durationFormat(): String {
+    if (this <= 0) return "0:00"
+    val totalSeconds = this / 1000
+    val minutes = totalSeconds / 60
+    val seconds = totalSeconds % 60
+    return "%d:%02d".format(minutes, seconds)
 }
 
 /** Rectangular touch target modifier */
