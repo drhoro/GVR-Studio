@@ -188,9 +188,10 @@ fun TimelineComponent(
                 val clipX = ((clip.startPosition - scrollX) * zoomFactor).toFloat()
                 val clipW = (clip.effectiveDuration * 0.05f * zoomFactor).toFloat()
                 val trackIdx = project.tracks.indexOfFirst { it.id == clip.trackId }.coerceAtLeast(0)
+                val track = project.tracks.getOrElse(trackIdx) { TimelineTrack(trackType = TimelineClip.TrackType.VIDEO) }
                 val y = trackIdx * trackHeight.toPx() + 10f
                 scope.drawRect(
-                    color = clip.color,
+                    color = track.color,
                     topLeft = Offset(clipX, y),
                     size = Size(clipW.coerceAtLeast(1f), (trackHeight - 20.dp).toPx())
                 )
